@@ -24,7 +24,7 @@ export const siteConfig = {
   bio: `Versatile Full Stack Developer with a specialized focus on building scalable, cloud-native applications on Google Cloud Platform (GCP). Expertise spans the entire software development lifecycle, blending React/Angular/Vue frontend development with robust serverless backends and data engineering. Proven track record in open-source contributions, designing secure API architectures, and implementing CI/CD pipelines for automated deployment. Passionate about delivering end-to-end solutions that optimize user experience while maintaining enterprise-grade security and reliability.`,
 
   // Profile image URL (use a CDN or /profile.jpg in public folder)
-  image: "/profile.png",
+  image: "/profile-photo.jpg",
 
   // Resume PDF URL for "Download Resume" button
   resumeUrl: "/resume.pdf",
@@ -37,7 +37,7 @@ export const siteConfig = {
     github: "https://github.com/nikh1b",
     linkedin: "https://www.linkedin.com/in/nikhil-singh-bariha-6092a022a/",
     twitter: "",
-    email: "mailto:Nikhil21101@iiitnr.edu.in",
+    email: "mailto:ynike2021@gmail.com",
   },
 
   // Contact form — set to false to show only email/social

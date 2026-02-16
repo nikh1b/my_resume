@@ -10,8 +10,29 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
-    await new Promise((r) => setTimeout(r, 1200));
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      subject: formData.get("subject") as string,
+      message: formData.get("message") as string,
+    };
+
+    // Construct mailto URL
+    const emailTo = siteConfig.social.email.replace("mailto:", "");
+    const emailSubject = encodeURIComponent(data.subject || "Portfolio Contact");
+    const emailBody = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
+    );
+
+    // Simulate slight delay for UX then open email client
+    await new Promise((r) => setTimeout(r, 800));
+    window.location.href = `mailto:${emailTo}?subject=${emailSubject}&body=${emailBody}`;
+
     setStatus("sent");
+    // Reset form after a delay
+    setTimeout(() => setStatus("idle"), 3000);
   };
 
   return (

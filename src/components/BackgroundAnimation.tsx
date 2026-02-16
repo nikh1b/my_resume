@@ -81,10 +81,27 @@ export const BackgroundAnimation = () => {
 
       draw() {
         if (!ctx) return;
+
+        // Calculate distance to mouse for color change
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.color + "0.5)";
+
+        if (dist < 200) {
+          ctx.fillStyle = `rgba(217, 70, 239, ${1 - dist / 300})`; // Vibrant purple when close
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = "rgba(217, 70, 239, 0.8)";
+        } else {
+          ctx.fillStyle = this.color + "0.5)";
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = "transparent";
+        }
+
         ctx.fill();
+        ctx.shadowBlur = 0; // Reset shadow
       }
     }
 
@@ -112,7 +129,7 @@ export const BackgroundAnimation = () => {
 
         if (distMouse < 200) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(0, 255, 65, ${1 - distMouse / 200})`; // Green connection to mouse
+          ctx.strokeStyle = `rgba(217, 70, 239, ${1 - distMouse / 200})`; // Vibrant Purple connection to mouse
           ctx.lineWidth = 0.8;
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouse.x, mouse.y);
