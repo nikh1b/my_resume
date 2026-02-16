@@ -17,7 +17,7 @@ const timeline = [
   {
     role: "Virtual Internships & Certifications",
     company: "Various Organizations",
-    period: "2022 – 2024",
+    period: "2024 – 2026",
     points: [
       "JPMorganChase Software Engineering Completion Certificate",
       "AWS Solutions Architecture Completion Certificate",
@@ -60,9 +60,8 @@ export function Experience() {
               initial={{ opacity: 0, x: entry.side === "left" ? -40 : 40 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              className={`relative flex items-center gap-8 mb-12 last:mb-0 ${
-                entry.side === "left" ? "flex-row" : "flex-row-reverse"
-              }`}
+              className={`relative flex items-center gap-8 mb-12 last:mb-0 ${entry.side === "left" ? "flex-row" : "flex-row-reverse"
+                }`}
             >
               <div className={`flex-1 ${entry.side === "left" ? "text-right pr-12" : "text-left pl-12"}`}>
                 <div className="glass-card rounded-xl p-6 inline-block text-left">
